@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histori Transaksi - SITTA UT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">SITTA UT</div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Katalog</a></li>
+            <li><a href="histori.html" class="active">Histori</a></li>
+            <li><a href="tracking.html">Tracking</a></li>
+            <li><a href="keranjang.html">Keranjang (<span id="cart-count">0</span>)</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+    <main class="container">
+        <h1>Histori Transaksi</h1>
+        <div class="history-table-container">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Nomor DO</th>
+                        <th>Tanggal</th>
+                        <th>Item</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="history-list"></tbody>
+            </table>
+        </div>
+    </main>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            renderHistori();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

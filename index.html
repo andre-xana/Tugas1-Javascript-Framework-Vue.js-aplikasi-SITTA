@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITTA UT - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <h2>SITTA UNIVERSITAS TERBUKA</h2>
+        <p>Akses Sistem Pemesanan Bahan Ajar</p>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required placeholder="Email UT">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="Password">
+            </div>
+            <button type="submit">LOGIN</button>
+        </form>
+        <div class="auth-links">
+            <a href="#" onclick="openModal('modalLupa')">Lupa Password?</a> | 
+            <a href="#" onclick="openModal('modalDaftar')">Daftar Akun</a>
+        </div>
+    </div>
+
+    <!-- Modal Lupa Password -->
+    <div id="modalLupa" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalLupa')">&times;</span>
+            <h3>Pemulihan Password</h3>
+            <p>Masukkan email Anda untuk menerima instruksi reset.</p>
+            <input type="email" placeholder="Email Terdaftar" style="width:100%; padding:10px; margin-bottom:10px;">
+            <button onclick="alert('Instruksi dikirim ke email Anda!'); closeModal('modalLupa')">Kirim</button>
+        </div>
+    </div>
+
+    <!-- Modal Daftar -->
+    <div id="modalDaftar" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalDaftar')">&times;</span>
+            <h3>Pendaftaran Akun Baru</h3>
+            <div class="input-group">
+                <input type="text" placeholder="Nama Lengkap" style="width:100%; padding:10px; margin-bottom:10px;">
+                <input type="email" placeholder="Email UT" style="width:100%; padding:10px; margin-bottom:10px;">
+                <input type="password" placeholder="Password" style="width:100%; padding:10px; margin-bottom:10px;">
+            </div>
+            <button onclick="alert('Pendaftaran berhasil! Silakan login.'); closeModal('modalDaftar')">Daftar</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

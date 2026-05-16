@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Bahan Ajar - SITTA UT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='dashboard.html'" style="cursor:pointer;">&larr; Kembali</div>
+        <div class="logo">SITTA UT</div>
+        <div></div>
+    </nav>
+
+    <main class="container">
+        <div class="detail-header">
+            <h2>Informasi Bahan Ajar</h2>
+        </div>
+        
+        <div class="detail-content" id="detail-buku">
+            <!-- Data akan dimuat oleh JavaScript -->
+        </div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            renderDetailBuku();
+        });
+    </script>
+</body>
+</html>

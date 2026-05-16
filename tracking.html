@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking - SITTA UT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">SITTA UT</div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Katalog</a></li>
+            <li><a href="tracking.html" class="active">Tracking</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+    <main class="container">
+        <h1>Lacak Pengiriman</h1>
+        <div class="search-box">
+            <input type="text" id="noResi" placeholder="Masukkan Nomor DO">
+            <button onclick="lacakDO()">Cari</button>
+        </div>
+        <div id="tracking-result" class="tracking-container"></div>
+    </main>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', checkAuth);
+    </script>
+</body>
+</html>

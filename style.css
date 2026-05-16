@@ -1,0 +1,103 @@
+:root {
+    --primary: #003366;
+    --secondary: #ffcc00;
+    --light: #f4f4f4;
+    --dark: #333;
+}
+
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: var(--light); color: var(--dark); }
+.container { padding: 20px; max-width: 1200px; margin: auto; }
+
+/* Login Page */
+.login-page { background-color: var(--primary); display: flex; height: 100vh; justify-content: center; align-items: center; }
+.login-container { background: white; padding: 40px; border-radius: 12px; width: 400px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.input-group { text-align: left; margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+.input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+.auth-links { margin-top: 20px; font-size: 0.9rem; }
+.auth-links a { color: var(--primary); text-decoration: none; font-weight: 500; }
+
+/* Navbar & Dropdown */
+.navbar { background: var(--primary); color: white; display: flex; justify-content: space-between; padding: 0 50px; position: sticky; top: 0; z-index: 1000; align-items: center; height: 70px;}
+.logo { font-size: 1.5rem; font-weight: bold; }
+.nav-links { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; align-items: center; }
+.nav-links a { color: white; text-decoration: none; padding: 10px 15px; border-radius: 4px; transition: 0.3s; }
+.nav-links a:hover, .nav-links a.active { background: #004a99; }
+
+.dropdown { position: relative; }
+.dropdown-content { display: none; position: absolute; background-color: white; min-width: 200px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); border-radius: 4px; top: 100%; left: 0; }
+.dropdown-content a { color: var(--dark); padding: 12px 16px; display: block; border-bottom: 1px solid #eee; }
+.dropdown-content a:hover { background-color: #f1f1f1; color: var(--primary); }
+.dropdown:hover .dropdown-content { display: block; }
+
+/* Header & Greeting */
+.header { background: white; padding: 40px 50px; border-bottom: 1px solid #ddd; margin-bottom: 30px; }
+.header h1 { margin: 0; color: var(--primary); font-size: 2.5rem; }
+
+/* Grid Katalog */
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+.card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 20px; text-align: center; border: 1px solid #eee; }
+.card img { width: 100%; height: 280px; object-fit: cover; margin-bottom: 15px; border-radius: 5px; }
+button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; cursor: pointer; border-radius: 6px; font-weight: bold; transition: 0.3s; }
+button:hover { background: #004a99; transform: translateY(-2px); }
+
+/* Modals */
+.modal { display: none; position: fixed; z-index: 2001; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); }
+.modal-content { background-color: white; margin: 10% auto; padding: 30px; border-radius: 12px; width: 400px; position: relative; animation: slideIn 0.3s; }
+@keyframes slideIn { from {top: -300px; opacity: 0} to {top: 10%; opacity: 1} }
+.close { position: absolute; right: 20px; top: 15px; font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer; }
+.close:hover { color: black; }
+
+/* Tracking */
+.search-box { display: flex; gap: 10px; margin: 20px 0; }
+.search-box input { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 6px; }
+.tracking-card { background: white; padding: 25px; border-radius: 10px; border: 1px solid #ddd; }
+.timeline { border-left: 3px solid var(--primary); padding-left: 20px; margin-top: 25px; }
+.timeline-item { margin-bottom: 20px; position: relative; }
+.timeline-item::before { content: ''; position: absolute; left: -26.5px; top: 5px; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; }
+
+/* Styling Tambahan untuk Halaman Detail/Stok */
+.stok-layout {
+    display: flex;
+    gap: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    align-items: flex-start;
+}
+
+.stok-image { flex: 1; text-align: center; }
+.stok-image img { max-width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+.stok-info { flex: 2; display: flex; flex-direction: column; gap: 15px; }
+
+.info-row {
+    display: flex;
+    align-items: center; /* Menjaga teks tetap di tengah secara vertikal */
+}
+
+.info-row label {
+    width: 160px; /* KUNCI: Menjaga semua label memiliki lebar yang sama agar sejajar */
+    font-weight: bold;
+    color: #555;
+    flex-shrink: 0;
+}
+
+.info-row span {
+    flex: 1;
+    background: #f4f4f4; /* Kotak abu-abu seperti di gambar */
+    padding: 10px 15px;
+    border-radius: 6px;
+    color: #333;
+    font-weight: 500;
+}
+/* Tabel Histori */
+.history-table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+.history-table th, .history-table td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+.history-table th { background: var(--primary); color: white; }
+
+@media (max-width: 768px) {
+    .stok-layout { flex-direction: column; }
+    .stok-image { width: 100%; }
+}

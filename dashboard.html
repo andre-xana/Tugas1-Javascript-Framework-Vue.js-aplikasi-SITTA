@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SITTA UT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">SITTA UT</div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="active">Katalog</a></li>
+            <li class="dropdown">
+                <a href="javascript:void(0)" class="dropbtn">Laporan ▼</a>
+                <div class="dropdown-content">
+                    <a href="#" onclick="alert('Membuka Monitoring Progress DO...')">Monitoring Progress DO</a>
+                    <a href="#" onclick="alert('Membuka Rekap Bahan Ajar...')">Rekap Bahan Ajar</a>
+                </div>
+            </li>
+            <li><a href="#" onclick="alert('Membuka Histori Transaksi...')">Histori Transaksi</a></li>
+            <li><a href="tracking.html">Tracking</a></li>
+            <li><a href="keranjang.html">Keranjang (<span id="cart-count">0</span>)</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <header class="header">
+        <h1 id="greeting-text">Selamat Datang</h1>
+        <p id="welcome-msg"></p>
+    </header>
+
+    <main class="container">
+        <div id="katalog-container" class="grid-container"></div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            renderKatalog();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
